@@ -15,7 +15,7 @@ public class PracticaClase4 : MonoBehaviour
     int segundosRestantes = 10;
     int[] segundosPares = new int[5];
     int posicionArray = 0;
-    
+
 
     // EJERCICIO N1: Contador de segundos
     // Crear un timer que comience en 0 y muestre en la consola un mensaje cada vez que trascurra un segundo
@@ -56,7 +56,10 @@ public class PracticaClase4 : MonoBehaviour
             {
                 segundos++;
                 
-                Debug.Log("Segundo: " + segundos); 
+                 if (segundos % 2 == 0)
+                    Debug.Log("segundo: " + segundos + " -par");
+                else
+                    Debug.Log("segundo " + segundos);
                 
                 tiempo = 0;
 
@@ -78,9 +81,9 @@ public class PracticaClase4 : MonoBehaviour
 
     void Update()
     {
-        //LogicaTimer();
+        LogicaTimer();
         //LogicaCuentaRegresiva();
-        LogicaTimerPar();
+        //LogicaTimerPar();
     }
 
     void LogicaTimer()
@@ -92,49 +95,68 @@ public class PracticaClase4 : MonoBehaviour
             if (tiempo >= 1)
             {
                 segundos++;
-                
-                Debug.Log("Segundo: " + segundos); 
-                
-                tiempo = 0;
-
-                if (segundos >= duracion)
-                {
-                    terminado = true;
-
-                    Debug.Log("Timer terminado"); 
-                }
-
-            }
-        }
-    }
-
-    // EJERCICIO N4: Cuenta regresiva
-    // Crear un metodo de un timer que funcione como cuenta regresiva.
-    // Si la duracion es 10 debe mostrar: Tiempo restante: 10, Tiempo restante: 9... Hasta llegar a 0, y enunciar que termino
-    
-    void LogicaCuentaRegresiva()
+                if (segundos % 2 == 0)
+                    Debug.Log("segundo: " + segundos + " - par");
+                else
+                    Debug.Log("segundo " + segundos);
+       tiempo = 0;
+        if (segundos >= duracion)
     {
-        if (!terminado)
-        {
-            tiempo += Time.deltaTime;
+terminado = true;
 
-            if (tiempo >= 1)
-            {
-                segundosRestantes--;
-                
-                Debug.Log("Tiempo restante: " + segundosRestantes); 
-                
-                tiempo = 0;
+Debug.Log("Timer terminado"); 
+      }
+                terminado = true;
 
-                if (segundosRestantes <= 0)
-                {
-                    terminado = true;
-
-                    Debug.Log("Timer terminado"); 
-                }
-
+                Debug.Log("Timer terminado");
             }
-        }
-    }
-
+  }
 }
+    void GuardarNumeroPar()
+{
+    segundosPares[posicionArray] = segundos;
+    posicionArray++;
+}
+    void MostrarPares()
+    {
+      
+        for (int i=0; i<segundosPares.Length; i++)
+                      Debug.Log("ParGuardado: " + segundosPares[i]);
+    }
+}
+/*void MostrarParesWhile
+    {
+
+    while (segundos % 2 == 0) ;
+int i = 0; i < segundosPares.Length; i++);
+Debug.Log("ParGuardado: " + segundosPares[i]);
+    }
+// EJERCICIO N4: Cuenta regresiva
+// Crear un metodo de un timer que funcione como cuenta regresiva.
+// Si la duracion es 10 debe mostrar: Tiempo restante: 10, Tiempo restante: 9... Hasta llegar a 0, y enunciar que termino
+
+//*void LogicaCuentaRegresiva()
+//{
+// if (!terminado)
+//{
+// tiempo += Time.deltaTime;
+
+//if (tiempo >= 1)
+//{
+// segundosRestantes--;
+
+//Debug.Log("Tiempo restante: " + segundosRestantes); 
+
+//tiempo = 0;
+
+//if (segundosRestantes <= 0)
+//{
+//terminado = true;
+//Debug.Log("Timer terminado"); 
+// }
+
+//          }
+//       }
+//  }
+
+//}
